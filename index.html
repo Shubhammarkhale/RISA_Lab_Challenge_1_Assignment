@@ -30,23 +30,26 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 16px 28px;
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .brand h1 { font-size: 1.35rem; font-weight: 700; }
-    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .brand h1 { font-size: 1.28rem; font-weight: 700; }
+    .brand p { font-size: 0.82rem; color: var(--muted); }
     .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -57,34 +60,64 @@
     .btn-indigo { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .btn-indigo:hover { background: #4338CA; }
 
-    main { max-width: 1360px; margin: 0 auto; padding: 22px 24px 80px; }
+    /* Split Workspace Layout: Dashboard Left + Docked Copilot Right */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      min-height: calc(100vh - 69px);
+    }
+
+    .dashboard-pane {
+      padding: 20px 22px 48px;
+      min-width: 0;
+    }
+
+    .analyst-pane {
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 69px);
+      position: sticky;
+      top: 69px;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .analyst-pane {
+        position: static;
+        height: 540px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
-    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
 
     /* Tabs */
-    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -94,98 +127,45 @@
     .tab-panel.active { display: block; }
 
     /* Cards & Layouts */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
     }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    .card h2 { font-size: 1rem; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { background: #FAF8F4; font-weight: 700; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #FAF8F4; font-weight: 700; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
     tr:hover td { background: #FCFAF6; }
 
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; display: inline-block; }
     .badge-scale { background: #DCFCE7; color: #166534; }
     .badge-opt { background: #FEF3C7; color: #92400E; }
     .badge-stop { background: #FEE2E2; color: #991B1B; }
 
     /* Forms & Sliders */
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     input[type="text"], input[type="number"], input[type="date"], select {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 0.88rem; background: #fff;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 0.85rem; background: #fff;
     }
     input[type="range"] { width: 100%; accent-color: var(--green); }
 
-    /* Floating Growth Analyst Widget */
-    .chat-fab {
-      position: fixed;
-      bottom: 22px;
-      right: 24px;
-      z-index: 1000;
+    /* Docked Analyst Panel */
+    .analyst-header {
       background: var(--green);
       color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 20px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      box-shadow: 0 6px 20px rgba(46, 139, 87, 0.35);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding: 14px 16px;
     }
-    .chat-fab:hover { background: #257347; }
-
-    .chat-drawer {
-      position: fixed;
-      bottom: 78px;
-      right: 24px;
-      width: 420px;
-      max-width: calc(100vw - 32px);
-      height: 560px;
-      max-height: calc(100vh - 110px);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.16);
-      z-index: 1001;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .chat-drawer.hidden { display: none; }
-
-    .chat-header {
-      background: var(--green);
-      color: #fff;
-      padding: 13px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chat-header h3 { font-size: 0.96rem; font-weight: 700; }
-    .chat-header span { font-size: 0.76rem; opacity: 0.9; display: block; }
-    .chat-close {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .chat-close:hover { background: rgba(255,255,255,0.32); }
+    .analyst-header h2 { font-size: 0.98rem; font-weight: 700; margin-bottom: 2px; }
+    .analyst-header p { font-size: 0.77rem; opacity: 0.9; }
 
     .quick-prompts {
       padding: 10px 12px;
@@ -197,7 +177,7 @@
     }
     .chip {
       padding: 4px 9px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
@@ -210,13 +190,13 @@
     .chat-box {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 14px 12px;
       background: #FAF8F4;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
-    .msg { max-width: 88%; padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; white-space: pre-wrap; line-height: 1.45; }
+    .msg { max-width: 90%; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; white-space: pre-wrap; line-height: 1.45; }
     .msg-bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
     .msg-user { align-self: flex-end; background: var(--green); color: #fff; }
 
@@ -233,7 +213,7 @@
     .chat-input-row {
       display: flex;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 12px;
       border-top: 1px solid var(--border);
       background: var(--card);
     }
@@ -248,7 +228,6 @@
     <p>Challenge A: Attendee Growth | Deduplicated 2025 Baseline &amp; 2026 Strategy Copilot</p>
   </div>
   <div class="header-actions">
-    <button class="btn btn-indigo" onclick="toggleChat(true)">Open Growth Analyst</button>
     <label class="btn" style="margin:0;">
       Upload Modified .xlsx
       <input type="file" id="xlsxUpload" accept=".xlsx" style="display:none;" />
@@ -257,249 +236,239 @@
   </div>
 </header>
 
-<main>
-  <!-- Top KPIs -->
-  <section class="kpi-grid" id="kpiGrid"></section>
+<div class="workspace">
+  <!-- LEFT: MAIN DASHBOARD -->
+  <main class="dashboard-pane">
+    <section class="kpi-grid" id="kpiGrid"></section>
 
-  <!-- Navigation Tabs -->
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('measure', this)">1. Measure &amp; Diagnose</button>
-    <button class="tab-btn" onclick="switchTab('strategy', this)">2. 2026 Strategy &amp; Simulator</button>
-    <button class="tab-btn" onclick="switchTab('execution', this)">3. Campaign &amp; Task Execution</button>
-  </nav>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('measure', this)">1. Measure &amp; Diagnose</button>
+      <button class="tab-btn" onclick="switchTab('strategy', this)">2. 2026 Strategy &amp; Simulator</button>
+      <button class="tab-btn" onclick="switchTab('execution', this)">3. Campaign &amp; Task Execution</button>
+    </nav>
 
-  <!-- TAB 1: MEASURE & DIAGNOSE -->
-  <section id="tab-measure" class="tab-panel active">
-    <div class="grid-2">
+    <!-- TAB 1: MEASURE & DIAGNOSE -->
+    <section id="tab-measure" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>End-to-End Attendee Funnel</h2>
+          <canvas id="funnelChart" height="200"></canvas>
+        </div>
+        <div class="card">
+          <h2>Registration Pacing vs. 2,800 Cap</h2>
+          <canvas id="pacingChart" height="200"></canvas>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>End-to-End Attendee Funnel</h2>
-        <canvas id="funnelChart" height="200"></canvas>
+        <h2>Channel Diagnostics: CAC (₹) vs. Show-Up Rate (%)</h2>
+        <canvas id="scatterChart" height="115"></canvas>
       </div>
+
       <div class="card">
-        <h2>Registration Pacing vs. 2,800 Cap</h2>
-        <canvas id="pacingChart" height="200"></canvas>
+        <h2>Campaign Performance Breakdown</h2>
+        <div class="table-wrap">
+          <table id="campaignTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Campaign</th>
+                <th>Owner</th>
+                <th>Identified</th>
+                <th>Registrants</th>
+                <th>Visitors</th>
+                <th>Show-Up</th>
+                <th>Spend (₹)</th>
+                <th>CAC (₹)</th>
+                <th>Holds</th>
+                <th>Opt-Out</th>
+                <th>Signal</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:10px;">
+          Data Hygiene: Deduplicated 2 daily marketing rows, 4 registration history rows, and 20 check-in rows by stable ID; excluded 60 non-external records (40 internal, 10 staff, 10 test).
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>Channel Diagnostics: CAC (₹) vs. Show-Up Rate (%)</h2>
-      <canvas id="scatterChart" height="110"></canvas>
-    </div>
-
-    <div class="card">
-      <h2>Campaign Performance Breakdown</h2>
-      <div class="table-wrap">
-        <table id="campaignTable">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Campaign</th>
-              <th>Owner</th>
-              <th>Identified</th>
-              <th>Registrants</th>
-              <th>Verified Visitors</th>
-              <th>Show-Up %</th>
-              <th>Spend (₹)</th>
-              <th>CAC (₹)</th>
-              <th>Gate Holds</th>
-              <th>Opt-Out %</th>
-              <th>Signal</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="muted" style="margin-top:10px;" id="auditNote">
-        Data Hygiene: Deduplicated 2 daily marketing rows, 4 registration history rows, and 20 check-in rows by stable ID; excluded 60 non-external records (40 internal, 10 staff, 10 test).
-      </p>
-    </div>
-  </section>
-
-  <!-- TAB 2: 2026 STRATEGY & SIMULATOR -->
-  <section id="tab-strategy" class="tab-panel">
-    <div class="card">
-      <h2>Weighted ICE Prioritization (2026 Strategy Assumptions)</h2>
-      <p class="muted" style="margin-bottom:12px;">
-        Formula: <strong>[2 × Impact + Confidence + Ease] ÷ 4</strong>. Shifts ₹96,000 from paid media (C03 cut 100%, C02 trimmed 40%) plus ₹25,540 reserve into student-led loops.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Bet</th>
-              <th>ICE Score</th>
-              <th>Base Budget → Visitors</th>
-              <th>Stretch Budget → Visitors</th>
-              <th>Scale Threshold</th>
-              <th>Stop Threshold</th>
-            </tr>
-          </thead>
-          <tbody id="betsTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Interactive 2026 Budget Reallocation Simulator</h2>
-      <div class="form-row">
-        <div>
-          <label>BET-1 Contingent Bundles: ₹<span id="valB1">50000</span></label>
-          <input type="range" id="slB1" min="20000" max="65000" step="2500" value="50000" oninput="updateSimulator()" />
-        </div>
-        <div>
-          <label>BET-2 Tiered Squad Referrals: ₹<span id="valB2">35540</span></label>
-          <input type="range" id="slB2" min="15000" max="50000" step="1000" value="35540" oninput="updateSimulator()" />
-        </div>
-        <div>
-          <label>BET-4 Search &amp; Niche Clubs: ₹<span id="valB4">18000</span></label>
-          <input type="range" id="slB4" min="10000" max="30000" step="1000" value="18000" oninput="updateSimulator()" />
-        </div>
-        <div>
-          <label>BET-3 Pre-Verified Passes: ₹<span id="valB3">8000</span></label>
-          <input type="range" id="slB3" min="4000" max="15000" step="1000" value="8000" oninput="updateSimulator()" />
-        </div>
-        <div>
-          <label>BET-5 24h WhatsApp/SMS Nudges: ₹<span id="valB5">10000</span></label>
-          <input type="range" id="slB5" min="5000" max="20000" step="1000" value="10000" oninput="updateSimulator()" />
-        </div>
-      </div>
-      <div class="kpi-grid" style="margin-top:14px; margin-bottom:0;" id="simKpis"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: CAMPAIGN & TASK EXECUTION -->
-  <section id="tab-execution" class="tab-panel">
-    <div class="grid-2">
+    <!-- TAB 2: 2026 STRATEGY & SIMULATOR -->
+    <section id="tab-strategy" class="tab-panel">
       <div class="card">
-        <h2>Live Campaign Controls</h2>
-        <p class="muted" style="margin-bottom:12px;">Changes persist in browser storage and immediately update all charts and Growth Analyst calculations.</p>
+        <h2>Weighted ICE Prioritization (2026 Strategy Assumptions)</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Formula: <strong>[2 × Impact + Confidence + Ease] ÷ 4</strong>. Shifts ₹96,000 from paid media (C03 cut 100%, C02 trimmed 40%) plus ₹25,540 reserve into student-led loops.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Bet</th>
+                <th>ICE</th>
+                <th>Base Budget → Visitors</th>
+                <th>Stretch Budget → Visitors</th>
+                <th>Scale Threshold</th>
+                <th>Stop Threshold</th>
+              </tr>
+            </thead>
+            <tbody id="betsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive 2026 Budget Reallocation Simulator</h2>
         <div class="form-row">
           <div>
-            <label>Select Campaign</label>
-            <select id="editCampSelect" onchange="populateCampEditor()"></select>
+            <label>BET-1 Contingent Bundles: ₹<span id="valB1">50000</span></label>
+            <input type="range" id="slB1" min="20000" max="65000" step="2500" value="50000" oninput="updateSimulator()" />
           </div>
           <div>
-            <label>Adjusted Spend (₹)</label>
-            <input type="number" id="editCampSpend" step="1000" min="0" />
+            <label>BET-2 Tiered Squad Referrals: ₹<span id="valB2">35540</span></label>
+            <input type="range" id="slB2" min="15000" max="50000" step="1000" value="35540" oninput="updateSimulator()" />
           </div>
           <div>
-            <label>Decision Status</label>
-            <select id="editCampSignal">
-              <option value="Scale">Scale</option>
-              <option value="Optimize">Optimize</option>
-              <option value="Stop / Cut">Stop / Cut</option>
-            </select>
+            <label>BET-4 Search &amp; Niche Clubs: ₹<span id="valB4">18000</span></label>
+            <input type="range" id="slB4" min="10000" max="30000" step="1000" value="18000" oninput="updateSimulator()" />
+          </div>
+          <div>
+            <label>BET-3 Pre-Verified Passes: ₹<span id="valB3">8000</span></label>
+            <input type="range" id="slB3" min="4000" max="15000" step="1000" value="8000" oninput="updateSimulator()" />
+          </div>
+          <div>
+            <label>BET-5 24h WhatsApp/SMS Nudges: ₹<span id="valB5">10000</span></label>
+            <input type="range" id="slB5" min="5000" max="20000" step="1000" value="10000" oninput="updateSimulator()" />
           </div>
         </div>
-        <button class="btn btn-primary" onclick="saveCampaignEdit()">Save Campaign Update</button>
+        <div class="kpi-grid" style="margin-top:14px; margin-bottom:0;" id="simKpis"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CAMPAIGN & TASK EXECUTION -->
+    <section id="tab-execution" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Live Campaign Controls</h2>
+          <p class="muted" style="margin-bottom:12px;">Changes persist in browser storage and immediately update all charts and Growth Analyst calculations.</p>
+          <div class="form-row">
+            <div>
+              <label>Select Campaign</label>
+              <select id="editCampSelect" onchange="populateCampEditor()"></select>
+            </div>
+            <div>
+              <label>Adjusted Spend (₹)</label>
+              <input type="number" id="editCampSpend" step="1000" min="0" />
+            </div>
+            <div>
+              <label>Decision Status</label>
+              <select id="editCampSignal">
+                <option value="Scale">Scale</option>
+                <option value="Optimize">Optimize</option>
+                <option value="Stop / Cut">Stop / Cut</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveCampaignEdit()">Save Campaign Update</button>
+        </div>
+
+        <div class="card">
+          <h2>Add Action Item / Task</h2>
+          <div class="form-row">
+            <div>
+              <label>Task Title</label>
+              <input type="text" id="newTaskTitle" placeholder="e.g., Launch 48h QR check-in for C01" />
+            </div>
+            <div>
+              <label>Campaign</label>
+              <select id="newTaskCamp"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Owner</label>
+              <select id="newTaskOwner">
+                <option>Meera Iyer</option>
+                <option>Arjun Verma</option>
+                <option>Nisha Rao</option>
+                <option>Dev Malhotra</option>
+              </select>
+            </div>
+            <div>
+              <label>Deadline</label>
+              <input type="date" id="newTaskDue" value="2026-03-15" />
+            </div>
+            <div>
+              <label>Priority</label>
+              <select id="newTaskPrio">
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addManualTask()">Add Task</button>
+        </div>
       </div>
 
       <div class="card">
-        <h2>Add Action Item / Task</h2>
-        <div class="form-row">
-          <div>
-            <label>Task Title</label>
-            <input type="text" id="newTaskTitle" placeholder="e.g., Launch 48h QR check-in for C01" />
-          </div>
-          <div>
-            <label>Campaign</label>
-            <select id="newTaskCamp"></select>
-          </div>
+        <h2>Execution Task Tracker</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Campaign</th>
+                <th>Owner</th>
+                <th>Deadline</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTableBody"></tbody>
+          </table>
         </div>
-        <div class="form-row">
-          <div>
-            <label>Owner</label>
-            <select id="newTaskOwner">
-              <option>Meera Iyer</option>
-              <option>Arjun Verma</option>
-              <option>Nisha Rao</option>
-              <option>Dev Malhotra</option>
-            </select>
-          </div>
-          <div>
-            <label>Deadline</label>
-            <input type="date" id="newTaskDue" value="2026-03-15" />
-          </div>
-          <div>
-            <label>Priority</label>
-            <select id="newTaskPrio">
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="addManualTask()">Add Task</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT: DOCKED GROWTH ANALYST COPILOT -->
+  <aside class="analyst-pane">
+    <div class="analyst-header">
+      <h2>Growth Analyst Copilot</h2>
+      <p>Live campaign diagnostics, comparisons &amp; task execution</p>
+    </div>
+
+    <div class="quick-prompts">
+      <button class="chip" onclick="sendQuick('What are the biggest bottlenecks?')">Bottlenecks</button>
+      <button class="chip" onclick="sendQuick('Compare C01 and C05')">Compare C01 vs C05</button>
+      <button class="chip" onclick="sendQuick('Diagnose C03')">Diagnose C03</button>
+      <button class="chip" onclick="sendQuick('Create a task for it')">Create task</button>
+      <button class="chip" onclick="sendQuick('What is our sponsorship revenue?')">Test uncertainty</button>
+    </div>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="confirm-box" id="confirmBox">
+      <div id="confirmText"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-indigo" style="padding:5px 10px; font-size:0.78rem;" onclick="confirmPendingTask()">Confirm &amp; Add Task</button>
+        <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="dismissPendingTask()">Dismiss</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Execution Task Tracker</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Title</th>
-              <th>Campaign</th>
-              <th>Owner</th>
-              <th>Deadline</th>
-              <th>Priority</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="tasksTableBody"></tbody>
-        </table>
-      </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask about CAC, C01–C07, bets, or tasks..." onkeydown="if(event.key==='Enter') handleChat()" />
+      <button class="btn btn-primary" onclick="handleChat()">Send</button>
     </div>
-  </section>
-</main>
-
-<!-- Floating Growth Analyst Drawer -->
-<div class="chat-drawer" id="chatDrawer">
-  <div class="chat-header">
-    <div>
-      <h3>Growth Analyst Copilot</h3>
-      <span>Connected to live campaign data &amp; tasks</span>
-    </div>
-    <button class="chat-close" onclick="toggleChat(false)" title="Minimize">×</button>
-  </div>
-
-  <div class="quick-prompts">
-    <button class="chip" onclick="sendQuick('What are the biggest bottlenecks?')">Bottlenecks</button>
-    <button class="chip" onclick="sendQuick('Compare all campaigns by CAC')">Compare CAC</button>
-    <button class="chip" onclick="sendQuick('Diagnose C03')">Diagnose C03</button>
-    <button class="chip" onclick="sendQuick('Create a task for it')">Create task</button>
-    <button class="chip" onclick="sendQuick('What is our sponsorship revenue?')">Test uncertainty</button>
-  </div>
-
-  <div class="chat-box" id="chatBox"></div>
-
-  <div class="confirm-box" id="confirmBox">
-    <div id="confirmText"></div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-indigo" style="padding:5px 10px; font-size:0.78rem;" onclick="confirmPendingTask()">Confirm &amp; Add Task</button>
-      <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="dismissPendingTask()">Dismiss</button>
-    </div>
-  </div>
-
-  <div class="chat-input-row">
-    <input type="text" id="chatInput" placeholder="Ask about CAC, C01–C07, bets, or tasks..." onkeydown="if(event.key==='Enter') handleChat()" />
-    <button class="btn btn-primary" onclick="handleChat()">Send</button>
-  </div>
+  </aside>
 </div>
 
-<!-- Floating Action Button -->
-<button class="chat-fab" onclick="toggleChat()">
-  💬 Growth Analyst
-</button>
-
 <script>
-  // ---------------------------------------------------------------------------
-  // 1. Preloaded Exact Deduplicated Dataset (Attendee Dataset.xlsx)
-  // ---------------------------------------------------------------------------
   const DEFAULT_CAMPAIGNS = [
     { id: "C01", name: "Campus Ambassadors", owner: "Meera Iyer", identified: 600, registrants: 520, visitors: 390, spend: 42000, holds: 80, emails: 210, optOuts: 18, signalOverride: null },
     { id: "C02", name: "Paid Social", owner: "Arjun Verma", identified: 960, registrants: 680, visitors: 340, spend: 93000, holds: 0, emails: 450, optOuts: 117, signalOverride: null },
@@ -554,26 +523,9 @@
     };
   }
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function resetWorkspace() { localStorage.removeItem(STORAGE_KEY); state = loadState(); renderAll(); }
 
-  function resetWorkspace() {
-    localStorage.removeItem(STORAGE_KEY);
-    state = loadState();
-    renderAll();
-  }
-
-  function toggleChat(forceOpen) {
-    const drawer = document.getElementById("chatDrawer");
-    if (forceOpen === true) drawer.classList.remove("hidden");
-    else if (forceOpen === false) drawer.classList.add("hidden");
-    else drawer.classList.toggle("hidden");
-  }
-
-  // ---------------------------------------------------------------------------
-  // 2. Derived Metrics & Rendering
-  // ---------------------------------------------------------------------------
   function enrichCampaign(c) {
     const showUp = c.registrants > 0 ? +(c.visitors / c.registrants * 100).toFixed(1) : 0;
     const cac = c.visitors > 0 ? +(c.spend / c.visitors).toFixed(2) : 0;
@@ -591,19 +543,10 @@
     const camps = state.campaigns.map(enrichCampaign);
     const totalSpend = camps.reduce((a, b) => a + b.spend, 0);
     const totalHolds = camps.reduce((a, b) => a + b.holds, 0);
-    const visitors = state.totalsOverride.visitors;
-    const registrants = state.totalsOverride.registrants;
-    const identified = state.totalsOverride.identified;
+    const { visitors, registrants, identified, budget, regGoal, visGoal } = state.totalsOverride;
     const blendedCac = visitors > 0 ? +(totalSpend / visitors).toFixed(2) : 0;
     const showUpRate = registrants > 0 ? +(visitors / registrants * 100).toFixed(1) : 0;
-    return {
-      camps, totalSpend, totalHolds, visitors, registrants, identified,
-      blendedCac, showUpRate,
-      budget: state.totalsOverride.budget,
-      reserve: state.totalsOverride.budget - totalSpend,
-      regGoal: state.totalsOverride.regGoal,
-      visGoal: state.totalsOverride.visGoal
-    };
+    return { camps, totalSpend, totalHolds, visitors, registrants, identified, blendedCac, showUpRate, budget, reserve: budget - totalSpend, regGoal, visGoal };
   }
 
   function renderAll() {
@@ -620,31 +563,11 @@
   function renderKpis(s) {
     const gap = s.visitors - s.visGoal;
     document.getElementById("kpiGrid").innerHTML = `
-      <div class="kpi-card">
-        <div class="kpi-label">Verified Visitors</div>
-        <div class="kpi-val">${s.visitors.toLocaleString("en-IN")}</div>
-        <div class="kpi-sub">Goal: ${s.visGoal.toLocaleString("en-IN")} (${gap >= 0 ? "+" : ""}${gap})</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">External Registrants</div>
-        <div class="kpi-val">${s.registrants.toLocaleString("en-IN")}</div>
-        <div class="kpi-sub">Goal: ${s.regGoal.toLocaleString("en-IN")} | Show-Up: ${s.showUpRate}%</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Marketing Spend</div>
-        <div class="kpi-val">₹${s.totalSpend.toLocaleString("en-IN")}</div>
-        <div class="kpi-sub">Reserve: ₹${s.reserve.toLocaleString("en-IN")} of ₹${s.budget.toLocaleString("en-IN")}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Blended CAC</div>
-        <div class="kpi-val">₹${s.blendedCac.toFixed(2)}</div>
-        <div class="kpi-sub">2026 Stretch Target: ₹103.95</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Gate Holds</div>
-        <div class="kpi-val" style="color:var(--red);">${s.totalHolds}</div>
-        <div class="kpi-sub">Denied / unverified external scans</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-label">Verified Visitors</div><div class="kpi-val">${s.visitors.toLocaleString("en-IN")}</div><div class="kpi-sub">Goal: ${s.visGoal.toLocaleString("en-IN")} (${gap >= 0 ? "+" : ""}${gap})</div></div>
+      <div class="kpi-card"><div class="kpi-label">External Registrants</div><div class="kpi-val">${s.registrants.toLocaleString("en-IN")}</div><div class="kpi-sub">Goal: ${s.regGoal.toLocaleString("en-IN")} | Show-Up: ${s.showUpRate}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Marketing Spend</div><div class="kpi-val">₹${s.totalSpend.toLocaleString("en-IN")}</div><div class="kpi-sub">Reserve: ₹${s.reserve.toLocaleString("en-IN")}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Blended CAC</div><div class="kpi-val">₹${s.blendedCac.toFixed(2)}</div><div class="kpi-sub">2026 Stretch: ₹103.95</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gate Holds</div><div class="kpi-val" style="color:var(--red);">${s.totalHolds}</div><div class="kpi-sub">Denied / unverified scans</div></div>
     `;
   }
 
@@ -655,12 +578,7 @@
       type: "bar",
       data: {
         labels: ["Identified External", "Registrants", "Verified Visitors"],
-        datasets: [{
-          label: "Distinct External People",
-          data: [s.identified, s.registrants, s.visitors],
-          backgroundColor: ["#727CF5", "#F2D377", "#6ECF9E"],
-          borderRadius: 6
-        }]
+        datasets: [{ data: [s.identified, s.registrants, s.visitors], backgroundColor: ["#727CF5", "#F2D377", "#6ECF9E"], borderRadius: 6 }]
       },
       options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
     });
@@ -682,7 +600,7 @@
       data: {
         datasets: s.camps.map(c => ({
           label: `${c.id} ${c.name}`,
-          data: [{ x: c.cac, y: c.showUp, r: Math.max(7, Math.sqrt(c.visitors) * 0.9) }],
+          data: [{ x: c.cac, y: c.showUp, r: Math.max(7, Math.sqrt(c.visitors) * 0.85) }],
           backgroundColor: c.signal === "Scale" ? "#2E8B57" : c.signal === "Stop / Cut" ? "#DC2626" : "#C99700"
         }))
       },
@@ -701,21 +619,12 @@
   }
 
   function renderCampaignTable(s) {
-    const tbody = document.querySelector("#campaignTable tbody");
-    tbody.innerHTML = s.camps.map(c => `
+    document.querySelector("#campaignTable tbody").innerHTML = s.camps.map(c => `
       <tr>
-        <td><strong>${c.id}</strong></td>
-        <td>${c.name}</td>
-        <td>${c.owner}</td>
-        <td>${c.identified}</td>
-        <td>${c.registrants}</td>
-        <td><strong>${c.visitors}</strong></td>
-        <td>${c.showUp}%</td>
-        <td>₹${c.spend.toLocaleString("en-IN")}</td>
-        <td><strong>₹${c.cac.toFixed(2)}</strong></td>
-        <td>${c.holds}</td>
-        <td>${c.optOut}%</td>
-        <td>${badgeHtml(c.signal)}</td>
+        <td><strong>${c.id}</strong></td><td>${c.name}</td><td>${c.owner}</td>
+        <td>${c.identified}</td><td>${c.registrants}</td><td><strong>${c.visitors}</strong></td>
+        <td>${c.showUp}%</td><td>₹${c.spend.toLocaleString("en-IN")}</td><td><strong>₹${c.cac.toFixed(2)}</strong></td>
+        <td>${c.holds}</td><td>${c.optOut}%</td><td>${badgeHtml(c.signal)}</td>
       </tr>
     `).join("");
   }
@@ -723,30 +632,18 @@
   function renderBetsTable() {
     document.getElementById("betsTableBody").innerHTML = STRATEGY_BETS.map(b => `
       <tr>
-        <td>#${b.rank}</td>
-        <td><strong>${b.id}</strong> — ${b.name}</td>
-        <td><strong>${b.ice.toFixed(2)}</strong></td>
-        <td>${b.base}</td>
-        <td>${b.stretch}</td>
-        <td>${b.scale}</td>
-        <td>${b.stop}</td>
+        <td>#${b.rank}</td><td><strong>${b.id}</strong> — ${b.name}</td><td><strong>${b.ice.toFixed(2)}</strong></td>
+        <td>${b.base}</td><td>${b.stretch}</td><td>${b.scale}</td><td>${b.stop}</td>
       </tr>
     `).join("");
   }
 
   function updateSimulator() {
-    const b1 = +document.getElementById("slB1").value;
-    const b2 = +document.getElementById("slB2").value;
-    const b4 = +document.getElementById("slB4").value;
-    const b3 = +document.getElementById("slB3").value;
-    const b5 = +document.getElementById("slB5").value;
-    ["B1","B2","B4","B3","B5"].forEach((k, i) => {
-      document.getElementById("val" + k).textContent = [b1,b2,b4,b3,b5][i].toLocaleString("en-IN");
-    });
-
+    const vals = ["slB1","slB2","slB4","slB3","slB5"].map(id => +document.getElementById(id).value);
+    const [b1, b2, b4, b3, b5] = vals;
+    ["valB1","valB2","valB4","valB3","valB5"].forEach((id, i) => document.getElementById(id).textContent = vals[i].toLocaleString("en-IN"));
     const incVis = Math.floor(b1 / 105.5) + Math.floor(b2 / 90.2) + Math.floor(b4 / 116.9) + Math.floor(b3 / 156.8) + Math.floor(b5 / 137.0);
-    const retainedBase = 2050 - 175 - 135;
-    const projTotal = retainedBase + incVis;
+    const projTotal = (2050 - 175 - 135) + incVis;
     const simSpend = (274000 - 96000) + b1 + b2 + b4 + b3 + b5;
     const projCac = projTotal > 0 ? simSpend / projTotal : 0;
 
@@ -757,23 +654,17 @@
     `;
   }
 
-  // ---------------------------------------------------------------------------
-  // 3. Execution Manager (Campaign Edits + Task CRUD)
-  // ---------------------------------------------------------------------------
   function renderExecutionControls(s) {
     const sel = document.getElementById("editCampSelect");
     const prev = sel.value;
     sel.innerHTML = s.camps.map(c => `<option value="${c.id}">${c.id} — ${c.name}</option>`).join("");
     if (prev) sel.value = prev;
     populateCampEditor();
-
-    const tSel = document.getElementById("newTaskCamp");
-    tSel.innerHTML = `<option value="ALL">ALL</option>` + s.camps.map(c => `<option value="${c.id}">${c.id} — ${c.name}</option>`).join("");
+    document.getElementById("newTaskCamp").innerHTML = `<option value="ALL">ALL</option>` + s.camps.map(c => `<option value="${c.id}">${c.id} — ${c.name}</option>`).join("");
   }
 
   function populateCampEditor() {
-    const cid = document.getElementById("editCampSelect").value;
-    const c = getSummary().camps.find(x => x.id === cid);
+    const c = getSummary().camps.find(x => x.id === document.getElementById("editCampSelect").value);
     if (!c) return;
     document.getElementById("editCampSpend").value = c.spend;
     document.getElementById("editCampSignal").value = c.signal;
@@ -781,12 +672,10 @@
 
   function saveCampaignEdit() {
     const cid = document.getElementById("editCampSelect").value;
-    const newSpend = Math.max(0, Number(document.getElementById("editCampSpend").value) || 0);
-    const newSignal = document.getElementById("editCampSignal").value;
     const target = state.campaigns.find(x => x.id === cid);
     if (target) {
-      target.spend = newSpend;
-      target.signalOverride = newSignal;
+      target.spend = Math.max(0, Number(document.getElementById("editCampSpend").value) || 0);
+      target.signalOverride = document.getElementById("editCampSignal").value;
       saveState();
       renderAll();
     }
@@ -795,17 +684,8 @@
   function renderTasksTable() {
     document.getElementById("tasksTableBody").innerHTML = state.tasks.map((t, idx) => `
       <tr>
-        <td><strong>${t.id}</strong></td>
-        <td>${t.title}</td>
-        <td>${t.camp}</td>
-        <td>${t.owner}</td>
-        <td>${t.due}</td>
-        <td>${t.prio}</td>
-        <td>
-          <select onchange="updateTaskStatus(${idx}, this.value)">
-            ${["Open","In Progress","Blocked","Done"].map(st => `<option ${t.status===st?"selected":""}>${st}</option>`).join("")}
-          </select>
-        </td>
+        <td><strong>${t.id}</strong></td><td>${t.title}</td><td>${t.camp}</td><td>${t.owner}</td><td>${t.due}</td><td>${t.prio}</td>
+        <td><select onchange="updateTaskStatus(${idx}, this.value)">${["Open","In Progress","Blocked","Done"].map(st => `<option ${t.status===st?"selected":""}>${st}</option>`).join("")}</select></td>
         <td><button class="btn" onclick="deleteTask(${idx})">Delete</button></td>
       </tr>
     `).join("");
@@ -816,31 +696,19 @@
     if (!title) return;
     state.tasks.push({
       id: `TSK-${String(state.tasks.length + 1).padStart(2, "0")}`,
-      title,
-      camp: document.getElementById("newTaskCamp").value,
-      owner: document.getElementById("newTaskOwner").value,
-      due: document.getElementById("newTaskDue").value,
-      prio: document.getElementById("newTaskPrio").value,
-      status: "Open"
+      title, camp: document.getElementById("newTaskCamp").value, owner: document.getElementById("newTaskOwner").value,
+      due: document.getElementById("newTaskDue").value, prio: document.getElementById("newTaskPrio").value, status: "Open"
     });
     document.getElementById("newTaskTitle").value = "";
     saveState();
     renderTasksTable();
   }
 
-  function updateTaskStatus(idx, val) {
-    state.tasks[idx].status = val;
-    saveState();
-  }
-
-  function deleteTask(idx) {
-    state.tasks.splice(idx, 1);
-    saveState();
-    renderTasksTable();
-  }
+  function updateTaskStatus(idx, val) { state.tasks[idx].status = val; saveState(); }
+  function deleteTask(idx) { state.tasks.splice(idx, 1); saveState(); renderTasksTable(); }
 
   // ---------------------------------------------------------------------------
-  // 4. Embedded Growth Analyst (Live Grounding + Follow-Up Memory)
+  // Growth Analyst Copilot
   // ---------------------------------------------------------------------------
   const UNSUPPORTED = [
     ["sponsor", "sponsorship revenue or sponsor pipeline"],
@@ -861,14 +729,8 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  function findCampaignInQuery(q, camps) {
-    for (const c of camps) {
-      if (q.includes(c.id.toLowerCase()) || q.includes(c.name.toLowerCase())) return c;
-    }
-    if (/\b(it|its|this|that|them)\b/.test(q) && chatContext.lastCampaignId) {
-      return camps.find(c => c.id === chatContext.lastCampaignId) || null;
-    }
-    return null;
+  function findMentionedCampaigns(q, camps) {
+    return camps.filter(c => q.includes(c.id.toLowerCase()) || q.includes(c.name.toLowerCase()));
   }
 
   function analyzeQuery(raw) {
@@ -877,51 +739,50 @@
     pendingTask = null;
     document.getElementById("confirmBox").style.display = "none";
 
-    // 1. Honest Uncertainty Handling
     for (const [kw, label] of UNSUPPORTED) {
       if (q.includes(kw)) {
-        return `Insufficient Data: The Attendee Acquisition dataset does not contain ${label}. Available tables cover Campaigns, Daily Marketing (spend, clicks, impressions), People, Interest & Engagement, Registrations, Registration History, and Check-ins. I cannot verify or estimate ${label} from the provided records.`;
+        return `Insufficient Data: The Attendee Acquisition dataset does not contain ${label}. Available tables cover Campaigns, Daily Marketing, People, Interest & Engagement, Registrations, Registration History, and Check-ins. I cannot verify or estimate ${label} from these records.`;
       }
     }
 
-    // 2. Task Creation Intent
+    const mentioned = findMentionedCampaigns(q, s.camps);
+
     if (/(create|add|make|assign)\s+(a\s+)?task/.test(q)) {
-      const c = findCampaignInQuery(q, s.camps);
+      const c = mentioned[0] || (/\b(it|its|this|that|them)\b/.test(q) && chatContext.lastCampaignId ? s.camps.find(x => x.id === chatContext.lastCampaignId) : null);
       pendingTask = {
         title: c ? `Optimize / review ${c.name} (${c.id}) based on live diagnosis` : "Follow-up growth action item",
-        camp: c ? c.id : "ALL",
-        owner: c ? c.owner : "Meera Iyer",
-        due: "2026-03-15",
-        prio: "High",
-        status: "Open"
+        camp: c ? c.id : "ALL", owner: c ? c.owner : "Meera Iyer", due: "2026-03-15", prio: "High", status: "Open"
       };
       showPendingTask();
       return `I drafted a trackable task for ${pendingTask.camp} assigned to ${pendingTask.owner}. Click "Confirm & Add Task" below to save it to the Execution Manager.`;
     }
 
-    // 3. Specific Campaign Diagnosis
-    const camp = findCampaignInQuery(q, s.camps);
-    if (camp && !/(compare|all campaigns|rank|best|worst)/.test(q)) {
-      chatContext.lastCampaignId = camp.id;
-      let rec = `Strong unit economics vs blended CAC (₹${s.blendedCac}). Eligible to scale within guardrails.`;
-      if (camp.cac > 200) {
-        rec = `CAC (₹${camp.cac}) exceeds the ₹150 stop threshold and blended average (₹${s.blendedCac}). Cut/trim spend and reallocate to C04 or C05.`;
-        pendingTask = {
-          title: `Review and trim high-CAC spend on ${camp.name} (${camp.id})`,
-          camp: camp.id,
-          owner: camp.owner,
-          due: "2026-03-01",
-          prio: "High",
-          status: "Open"
-        };
-        showPendingTask();
-      } else if (camp.holds >= 15) {
-        rec = `${camp.holds} attendees were held at the gate. Deploy 48h pre-verified QR ID uploads to convert them.`;
-      }
-      return `Live Diagnosis: ${camp.name} (${camp.id})\n• Owner: ${camp.owner} | Signal: ${camp.signal}\n• Funnel: ${camp.identified} identified → ${camp.registrants} registrants → ${camp.visitors} verified visitors (${camp.showUp}% show-up)\n• Spend: ₹${camp.spend.toLocaleString("en-IN")} | CAC: ₹${camp.cac}/visitor | Gate Holds: ${camp.holds} | Opt-Out: ${camp.optOut}%\n• Recommendation: ${rec}`;
+    // Head-to-head comparison when 2+ specific campaigns are mentioned (e.g., "Compare C01 and C05")
+    if (mentioned.length >= 2) {
+      chatContext.lastCampaignId = mentioned[0].id;
+      const [a, b] = mentioned;
+      const winner = a.cac <= b.cac ? a : b;
+      return `Head-to-Head Comparison: ${a.id} vs ${b.id}\n\n` +
+        `• ${a.id} (${a.name}): ₹${a.cac} CAC | ${a.visitors} visitors | ${a.showUp}% show-up | Spend ₹${a.spend.toLocaleString("en-IN")} | ${a.holds} gate holds | Signal: ${a.signal}\n` +
+        `• ${b.id} (${b.name}): ₹${b.cac} CAC | ${b.visitors} visitors | ${b.showUp}% show-up | Spend ₹${b.spend.toLocaleString("en-IN")} | ${b.holds} gate holds | Signal: ${b.signal}\n\n` +
+        `Takeaway: ${winner.id} (${winner.name}) is more capital-efficient by ₹${Math.abs(a.cac - b.cac).toFixed(2)}/visitor.`;
     }
 
-    // 4. Bottlenecks / Leaks
+    // Single campaign diagnosis (or pronoun follow-up)
+    const single = mentioned[0] || (/\b(it|its|this|that|them)\b/.test(q) && chatContext.lastCampaignId ? s.camps.find(x => x.id === chatContext.lastCampaignId) : null);
+    if (single && !/(compare|all campaigns|rank|best|worst)/.test(q)) {
+      chatContext.lastCampaignId = single.id;
+      let rec = `Strong unit economics vs blended CAC (₹${s.blendedCac}). Eligible to scale within guardrails.`;
+      if (single.cac > 200) {
+        rec = `CAC (₹${single.cac}) exceeds the ₹150 stop threshold and blended average (₹${s.blendedCac}). Cut/trim spend and reallocate to C04 or C05.`;
+        pendingTask = { title: `Review and trim high-CAC spend on ${single.name} (${single.id})`, camp: single.id, owner: single.owner, due: "2026-03-01", prio: "High", status: "Open" };
+        showPendingTask();
+      } else if (single.holds >= 15) {
+        rec = `${single.holds} attendees were held at the gate. Deploy 48h pre-verified QR ID uploads to convert them.`;
+      }
+      return `Live Diagnosis: ${single.name} (${single.id})\n• Owner: ${single.owner} | Signal: ${single.signal}\n• Funnel: ${single.identified} identified → ${single.registrants} registrants → ${single.visitors} verified visitors (${single.showUp}% show-up)\n• Spend: ₹${single.spend.toLocaleString("en-IN")} | CAC: ₹${single.cac}/visitor | Gate Holds: ${single.holds} | Opt-Out: ${single.optOut}%\n• Recommendation: ${rec}`;
+    }
+
     if (/(bottleneck|leak|problem|issue|why|drop|gate|hold|cap)/.test(q)) {
       const worstCac = [...s.camps].sort((a,b) => b.cac - a.cac)[0];
       const worstShow = [...s.camps].sort((a,b) => a.showUp - b.showUp)[0];
@@ -930,7 +791,6 @@
       return `Key Funnel Bottlenecks (Live Data):\n1. Registration Cap: Registrants plateaued at ${s.registrants.toLocaleString("en-IN")} vs revised goal of ${s.regGoal.toLocaleString("en-IN")}.\n2. High-CAC Waste: ${worstCac.id} (${worstCac.name}) has the highest CAC at ₹${worstCac.cac}/visitor (vs blended ₹${s.blendedCac}).\n3. Show-Up Leakage: ${worstShow.id} (${worstShow.name}) converts only ${worstShow.showUp}% of registrants.\n4. Gate Holds: ${s.totalHolds} external check-ins were denied/unverified, concentrated in ${topHolds.id} (${topHolds.holds} holds).`;
     }
 
-    // 5. Compare / Rank / Best / Worst
     if (/(compare|rank|best|worst|scale|cut|stop|recommend)/.test(q)) {
       const ranked = [...s.camps].sort((a,b) => a.cac - b.cac);
       chatContext.lastCampaignId = ranked[0].id;
@@ -938,18 +798,16 @@
       return `Live Campaign Efficiency Ranking (Lowest to Highest CAC):\n${lines.join("\n")}\n\nAction: Scale ${ranked[0].id} (${ranked[0].name}) and cut/trim ${ranked[ranked.length-1].id} (${ranked[ranked.length-1].name}).`;
     }
 
-    // 6. Targets / Budget / Summary
     if (/(target|goal|budget|spend|cac|summary|overview|actual)/.test(q)) {
       return `Live Performance vs Plan:\n• Verified Visitors: ${s.visitors.toLocaleString("en-IN")} / ${s.visGoal.toLocaleString("en-IN")}\n• External Registrants: ${s.registrants.toLocaleString("en-IN")} / ${s.regGoal.toLocaleString("en-IN")}\n• Marketing Spend: ₹${s.totalSpend.toLocaleString("en-IN")} / ₹${s.budget.toLocaleString("en-IN")} (Reserve: ₹${s.reserve.toLocaleString("en-IN")})\n• Blended CAC: ₹${s.blendedCac} | Show-Up Rate: ${s.showUpRate}%`;
     }
 
-    // 7. 2026 Strategy / Bets
     if (/(2026|bet|strategy|stretch|base|ice)/.test(q)) {
       const lines = STRATEGY_BETS.map(b => `• ${b.id} ${b.name} (ICE ${b.ice}): Base ${b.base} | Stretch ${b.stretch}`);
       return `2026 Growth Strategy (Model Assumptions — Distinct from 2025 Actuals):\n• Base Target: 2,491 visitors (+21.5% YoY) | Stretch Target: 2,886 visitors (+40.8% YoY)\n${lines.join("\n")}`;
     }
 
-    return `I can diagnose live campaign metrics, compare CAC/show-up rates, explain bottlenecks, review 2026 bets, or create execution tasks. Try asking: "Diagnose C03", "Compare all campaigns by CAC", or "What are the biggest bottlenecks?"`;
+    return `I can diagnose campaigns, compare any two channels (e.g. "Compare C01 and C05"), explain bottlenecks, review 2026 bets, or create execution tasks.`;
   }
 
   function showPendingTask() {
@@ -969,10 +827,7 @@
     document.getElementById("confirmBox").style.display = "none";
   }
 
-  function dismissPendingTask() {
-    pendingTask = null;
-    document.getElementById("confirmBox").style.display = "none";
-  }
+  function dismissPendingTask() { pendingTask = null; document.getElementById("confirmBox").style.display = "none"; }
 
   function handleChat() {
     const input = document.getElementById("chatInput");
@@ -983,29 +838,13 @@
     addMsg("bot", analyzeQuery(text));
   }
 
-  function sendQuick(text) {
-    addMsg("user", text);
-    addMsg("bot", analyzeQuery(text));
-  }
+  function sendQuick(text) { addMsg("user", text); addMsg("bot", analyzeQuery(text)); }
 
-  // ---------------------------------------------------------------------------
-  // 5. Browser-Side .xlsx Upload (Live Recalculation with SheetJS)
-  // ---------------------------------------------------------------------------
   document.getElementById("xlsxUpload").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: "array" });
-
-    const dedupe = (rows, key) => {
-      const seen = new Set();
-      return rows.filter(r => {
-        if (!r[key] || seen.has(r[key])) return false;
-        seen.add(r[key]);
-        return true;
-      });
-    };
-
+    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const dedupe = (rows, key) => { const s = new Set(); return rows.filter(r => r[key] && !s.has(r[key]) && s.add(r[key])); };
     const daily = dedupe(XLSX.utils.sheet_to_json(wb.Sheets["Daily Marketing"] || {}), "activity_id");
     const people = dedupe(XLSX.utils.sheet_to_json(wb.Sheets["People"] || {}), "person_id");
     const regs = dedupe(XLSX.utils.sheet_to_json(wb.Sheets["Registrations"] || {}), "registration_id");
@@ -1021,32 +860,23 @@
     state.campaigns = campaigns.map(c => {
       const cid = c.campaign_id;
       return {
-        id: cid,
-        name: c.campaign_name,
-        owner: c.owner_name,
+        id: cid, name: c.campaign_name, owner: c.owner_name,
         identified: new Set(people.filter(p => p.person_type === "external" && p.first_campaign_id === cid).map(p => p.person_id)).size,
         registrants: new Set(extRegs.filter(r => r.campaign_id === cid).map(r => r.person_id)).size,
         visitors: new Set(verified.filter(v => v.campaign_id === cid).map(v => v.person_id)).size,
         spend: daily.filter(d => d.campaign_id === cid).reduce((a, b) => a + (Number(b.marketing_spend_inr) || 0), 0),
         holds: new Set(holds.filter(h => h.campaign_id === cid).map(h => h.person_id)).size,
-        emails: 100,
-        optOuts: 0,
-        signalOverride: null
+        emails: 100, optOuts: 0, signalOverride: null
       };
     });
-
     state.totalsOverride.identified = extIds.size;
     state.totalsOverride.registrants = new Set(extRegs.map(r => r.person_id)).size;
     state.totalsOverride.visitors = new Set(verified.map(v => v.person_id)).size;
-
     saveState();
     renderAll();
     addMsg("bot", `Loaded "${file.name}" and recalculated all live metrics (${state.totalsOverride.visitors} verified visitors).`);
   });
 
-  // ---------------------------------------------------------------------------
-  // 6. Tab Navigation & Init
-  // ---------------------------------------------------------------------------
   function switchTab(id, btn) {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1054,7 +884,7 @@
     btn.classList.add("active");
   }
 
-  addMsg("bot", "Ready. Connected to live deduplicated CampusFest data and the Execution Manager. Ask me to diagnose bottlenecks, compare campaign CAC, check 2026 bets, or draft an action item.");
+  addMsg("bot", "Ready. Connected to live deduplicated CampusFest data and the Execution Manager. Ask me to diagnose bottlenecks, compare campaigns (e.g. C01 vs C05), check 2026 bets, or draft an action item.");
   renderAll();
 </script>
 </body>
