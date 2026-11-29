@@ -1,8 +1,6 @@
 # CampusFest Growth Command Center (Challenge A: Attendee Growth)
 
-[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Launch%20Dashboard-2E8B57?style=for-the-badge&logo=streamlit&logoColor=white)](https://your-app-name.streamlit.app)
-
-> **Live Demo:** [https://your-app-name.streamlit.app](https://your-app-name.streamlit.app) 
+ **Live Demo:** https://<your-username>.github.io/<your-repo-name>/
 
 An interactive growth analytics dashboard, campaign & task execution manager, and embedded Growth Analyst built for **CampusFest** (Challenge A: Attendee Growth).
 
