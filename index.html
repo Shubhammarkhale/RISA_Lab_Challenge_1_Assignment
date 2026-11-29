@@ -57,7 +57,7 @@
     .btn-indigo { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .btn-indigo:hover { background: #4338CA; }
 
-    main { max-width: 1360px; margin: 0 auto; padding: 22px 24px 48px; }
+    main { max-width: 1360px; margin: 0 auto; padding: 22px 24px 80px; }
 
     /* KPI Grid */
     .kpi-grid {
@@ -125,37 +125,119 @@
     }
     input[type="range"] { width: 100%; accent-color: var(--green); }
 
-    /* Chat */
-    .chat-box {
-      height: 390px;
-      overflow-y: auto;
+    /* Floating Growth Analyst Widget */
+    .chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 24px;
+      z-index: 1000;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(46, 139, 87, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-fab:hover { background: #257347; }
+
+    .chat-drawer {
+      position: fixed;
+      bottom: 78px;
+      right: 24px;
+      width: 420px;
+      max-width: calc(100vw - 32px);
+      height: 560px;
+      max-height: calc(100vh - 110px);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      background: #FAF8F4;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.16);
+      z-index: 1001;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      overflow: hidden;
     }
-    .msg { max-width: 85%; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; white-space: pre-wrap; }
-    .msg-bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
-    .msg-user { align-self: flex-end; background: var(--green); color: #fff; }
-    .quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chat-input-row { display: flex; gap: 8px; }
-    .chat-input-row input { flex: 1; }
-    .confirm-box {
-      background: #EEF2FF;
-      border: 1px solid #C7D2FE;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: none;
+    .chat-drawer.hidden { display: none; }
+
+    .chat-header {
+      background: var(--green);
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+    }
+    .chat-header h3 { font-size: 0.96rem; font-weight: 700; }
+    .chat-header span { font-size: 0.76rem; opacity: 0.9; display: block; }
+    .chat-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .chat-close:hover { background: rgba(255,255,255,0.32); }
+
+    .quick-prompts {
+      padding: 10px 12px;
+      background: #FAF8F4;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
       flex-wrap: wrap;
     }
+    .chip {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip:hover { background: #ECE8DF; }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      background: #FAF8F4;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .msg { max-width: 88%; padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; white-space: pre-wrap; line-height: 1.45; }
+    .msg-bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+    .msg-user { align-self: flex-end; background: var(--green); color: #fff; }
+
+    .confirm-box {
+      background: #EEF2FF;
+      border-top: 1px solid #C7D2FE;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .chat-input-row input { flex: 1; }
   </style>
 </head>
 <body>
@@ -166,6 +248,7 @@
     <p>Challenge A: Attendee Growth | Deduplicated 2025 Baseline &amp; 2026 Strategy Copilot</p>
   </div>
   <div class="header-actions">
+    <button class="btn btn-indigo" onclick="toggleChat(true)">Open Growth Analyst</button>
     <label class="btn" style="margin:0;">
       Upload Modified .xlsx
       <input type="file" id="xlsxUpload" accept=".xlsx" style="display:none;" />
@@ -183,7 +266,6 @@
     <button class="tab-btn active" onclick="switchTab('measure', this)">1. Measure &amp; Diagnose</button>
     <button class="tab-btn" onclick="switchTab('strategy', this)">2. 2026 Strategy &amp; Simulator</button>
     <button class="tab-btn" onclick="switchTab('execution', this)">3. Campaign &amp; Task Execution</button>
-    <button class="tab-btn" onclick="switchTab('analyst', this)">4. Embedded Growth Analyst</button>
   </nav>
 
   <!-- TAB 1: MEASURE & DIAGNOSE -->
@@ -373,40 +455,46 @@
       </div>
     </div>
   </section>
-
-  <!-- TAB 4: EMBEDDED GROWTH ANALYST -->
-  <section id="tab-analyst" class="tab-panel">
-    <div class="card">
-      <h2>Embedded Growth Analyst &amp; Copilot (Zero API Key)</h2>
-      <p class="muted" style="margin-bottom:12px;">
-        Grounded in live campaign metrics and tasks. Supports follow-up questions, confirmable task creation, and honest uncertainty handling.
-      </p>
-
-      <div class="quick-prompts">
-        <button class="btn" onclick="sendQuick('What are the biggest bottlenecks?')">What are the biggest bottlenecks?</button>
-        <button class="btn" onclick="sendQuick('Compare all campaigns by CAC')">Compare all campaigns by CAC</button>
-        <button class="btn" onclick="sendQuick('Diagnose C03')">Diagnose C03</button>
-        <button class="btn" onclick="sendQuick('Create a task for it')">Create a task for it (Follow-up)</button>
-        <button class="btn" onclick="sendQuick('What is our sponsorship revenue?')">Test Uncertainty (Sponsorship Revenue)</button>
-      </div>
-
-      <div class="chat-box" id="chatBox"></div>
-
-      <div class="confirm-box" id="confirmBox">
-        <div id="confirmText"></div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-indigo" onclick="confirmPendingTask()">Confirm &amp; Add Task</button>
-          <button class="btn" onclick="dismissPendingTask()">Dismiss</button>
-        </div>
-      </div>
-
-      <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Ask about CAC, bottlenecks, C01–C07, 2026 bets, or type 'create task'..." onkeydown="if(event.key==='Enter') handleChat()" />
-        <button class="btn btn-primary" onclick="handleChat()">Send</button>
-      </div>
-    </div>
-  </section>
 </main>
+
+<!-- Floating Growth Analyst Drawer -->
+<div class="chat-drawer" id="chatDrawer">
+  <div class="chat-header">
+    <div>
+      <h3>Growth Analyst Copilot</h3>
+      <span>Connected to live campaign data &amp; tasks</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat(false)" title="Minimize">×</button>
+  </div>
+
+  <div class="quick-prompts">
+    <button class="chip" onclick="sendQuick('What are the biggest bottlenecks?')">Bottlenecks</button>
+    <button class="chip" onclick="sendQuick('Compare all campaigns by CAC')">Compare CAC</button>
+    <button class="chip" onclick="sendQuick('Diagnose C03')">Diagnose C03</button>
+    <button class="chip" onclick="sendQuick('Create a task for it')">Create task</button>
+    <button class="chip" onclick="sendQuick('What is our sponsorship revenue?')">Test uncertainty</button>
+  </div>
+
+  <div class="chat-box" id="chatBox"></div>
+
+  <div class="confirm-box" id="confirmBox">
+    <div id="confirmText"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-indigo" style="padding:5px 10px; font-size:0.78rem;" onclick="confirmPendingTask()">Confirm &amp; Add Task</button>
+      <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="dismissPendingTask()">Dismiss</button>
+    </div>
+  </div>
+
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask about CAC, C01–C07, bets, or tasks..." onkeydown="if(event.key==='Enter') handleChat()" />
+    <button class="btn btn-primary" onclick="handleChat()">Send</button>
+  </div>
+</div>
+
+<!-- Floating Action Button -->
+<button class="chat-fab" onclick="toggleChat()">
+  💬 Growth Analyst
+</button>
 
 <script>
   // ---------------------------------------------------------------------------
@@ -474,6 +562,13 @@
     localStorage.removeItem(STORAGE_KEY);
     state = loadState();
     renderAll();
+  }
+
+  function toggleChat(forceOpen) {
+    const drawer = document.getElementById("chatDrawer");
+    if (forceOpen === true) drawer.classList.remove("hidden");
+    else if (forceOpen === false) drawer.classList.add("hidden");
+    else drawer.classList.toggle("hidden");
   }
 
   // ---------------------------------------------------------------------------
@@ -745,7 +840,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Embedded Growth Analyst (Zero API Key, Live Grounding + Memory)
+  // 4. Embedded Growth Analyst (Live Grounding + Follow-Up Memory)
   // ---------------------------------------------------------------------------
   const UNSUPPORTED = [
     ["sponsor", "sponsorship revenue or sponsor pipeline"],
