@@ -1,11 +1,10 @@
 # CampusFest Growth Command Center (Challenge A: Attendee Growth)
 
-[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Launch%20Dashboard-2E8B57?style=for-the-badge&logo=githubpages&logoColor=white)](https://<your-username>.github.io/<your-repo-name>/)
+[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Launch%20Dashboard-2E8B57?style=for-the-badge&logo=githubpages&logoColor=white)](https://username.github.io/repo-name/)
 
-> **Live Web App:** [https://<your-username>.github.io/<your-repo-name>/](https://<your-username>.github.io/<your-repo-name>/)  
-> *(Runs 100% in the browser — zero API key, zero backend setup, preloaded with the deduplicated CampusFest 2025 dataset.)*
+> **Live Web App:** [https://username.github.io/repo-name/](https://username.github.io/repo-name/)
 
-An interactive growth analytics dashboard, campaign & task execution manager, and embedded zero-API-key Growth Analyst built for **CampusFest** (Challenge A: Attendee Growth).
+An interactive growth analytics dashboard, campaign & task execution manager, and embedded Growth Analyst built for **CampusFest** (Challenge A: Attendee Growth).
 
 ---
 
@@ -56,29 +55,25 @@ $$\text{Weighted ICE} = \frac{2 \times \text{Impact} + \text{Confidence} + \text
 
 ---
 
-## 4. Embedded Growth Analyst & Copilot (Zero API Key)
+## 4. Embedded Growth Analyst & Copilot
 
-The embedded Growth Analyst runs **100% client-side in JavaScript** with no external API keys or paid subscriptions:
-- **Live Data Grounding:** Reads directly from the live application state, reflecting any campaign spend/status edits or newly uploaded `.xlsx` files immediately.
+The embedded Growth Analyst connects directly to the live application state:
+- **Live Data Grounding:** Reads current campaign metrics, reflecting any spend/status edits or newly uploaded `.xlsx` files immediately.
 - **Follow-Up Memory:** Tracks the last discussed campaign in session context so follow-ups like *"Diagnose C03"* → *"Create a task for it"* resolve accurately.
 - **Insight-to-Action Workflow:** Drafts structured tasks with owner and campaign linkage, requiring explicit user confirmation before saving to the Execution Manager.
 - **Honest Uncertainty Handling:** Detects out-of-scope questions (e.g., sponsorship revenue, attendee demographics, weather, NPS) and explicitly states what the source dataset does and does not contain.
 
 ---
 
-## 5. Running Locally & Testing Live Data Changes
+## 5. Running Locally & Testing Live Updates
 
-### Option A: Open Directly
-1. Clone the repository and double-click `index.html` in any modern browser (Chrome, Edge, Safari, Firefox). No build step or server is required.
+### Option A: Open Locally
+Clone the repository and open `index.html` in any modern browser.
 
-### Option B: Deploy on GitHub Pages
-1. Push `index.html` and `README.md` to your repository.
-2. Go to **Settings → Pages → Source: Deploy from a branch (`main` / `/root`) → Save**.
-
-### Testing Live Updates & Copilot Behavior
-1. **Modify Campaign Spend:** Go to **Tab 3 (Campaign & Task Execution)**, change the spend for any campaign (e.g., `C03`), and click **Save Campaign Update**. All KPI cards, charts, and Growth Analyst calculations update immediately and persist across reloads via `localStorage`.
-2. **Upload Modified Dataset:** Click **Upload Modified .xlsx** in the top-right header to ingest a modified `Attendee Dataset.xlsx` directly in the browser via SheetJS and recalculate all metrics on the fly.
-3. **Test Uncertainty & Follow-ups:** In **Tab 4 (Embedded Growth Analyst)**, test *"Diagnose C03"*, follow up with *"Create a task for it"*, and test *"What is our sponsorship revenue?"* to verify grounded refusal.
+### Option B: Test Live Data & Copilot Behavior
+1. **Modify Campaign Spend:** In **Tab 3 (Campaign & Task Execution)**, update the spend for any campaign (e.g., `C03`) and click **Save Campaign Update**. KPI cards, charts, and Growth Analyst outputs update immediately and persist across reloads.
+2. **Upload Modified Dataset:** Click **Upload Modified .xlsx** in the top-right header to ingest a modified `Attendee Dataset.xlsx` directly in the browser and recalculate all metrics on the fly.
+3. **Test Uncertainty & Follow-ups:** In **Tab 4 (Embedded Growth Analyst)**, ask *"Diagnose C03"*, follow up with *"Create a task for it"*, and test *"What is our sponsorship revenue?"* to verify grounded refusal.
 
 ---
 
@@ -92,5 +87,5 @@ The embedded Growth Analyst runs **100% client-side in JavaScript** with no exte
 
 ### Known Limitations
 - **Attribution Model:** Uses first-touch campaign attribution (`first_campaign_id` / `campaign_id`) as supplied in the source tables; multi-touch attribution is not modeled.
-- **Client-Side Persistence:** Edits persist per browser via `localStorage`. For multi-user team collaboration, connect the state layer to a shared database (e.g., Supabase or Firebase).
-- **Deterministic Query Parser:** Because the copilot runs locally without an external LLM API, abstract open-ended queries outside campaign metrics, bottlenecks, strategy bets, and task execution will guide the user toward supported analytical commands.
+- **Client-Side Persistence:** Edits persist per browser via `localStorage`. For multi-user team collaboration, connect the state layer to a shared database such as Supabase or PostgreSQL.
+- **Query Scope:** The Growth Analyst is optimized for campaign metrics, funnel diagnostics, strategy bets, and task execution; abstract queries outside the dataset scope will prompt the user with supported analytical commands.
